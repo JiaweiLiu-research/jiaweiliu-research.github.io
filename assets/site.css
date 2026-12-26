@@ -1,5 +1,7 @@
 *{box-sizing:border-box}
-:root{--navy:#000322;--ink:#081b38;--teal:#006c82;--text:#374961;--line:#d7e3ec;--heading:Georgia,"Times New Roman",serif;--bar:80px;scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+:root{--navy:#000322;--ink:#081b38;--teal:#006c82;--text:#374961;--line:#d7e3ec;--heading:Georgia,"Times New Roman",serif;--bar:80px}
+@media(prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
+main section[id],main article[id]{scroll-margin-top:var(--bar)}
 body,h1,h2,h3,p{margin:0}
 body{background:white;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -13,7 +15,14 @@ header,footer,.hero{background:var(--navy);color:white}
 header{position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px #ffffff20}
 .bar,.brand,nav,nav a,.location,.link,footer .shell{display:flex;align-items:center}
 .bar,footer .shell{justify-content:space-between}
-.bar{height:var(--bar)}
+.bar{height:var(--bar);column-gap:clamp(20px,2.6vw,46px)}
+.bar nav{margin-left:auto}
+.languages{display:flex;align-items:center;flex:none;font:600 15px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.025em}
+.languages [aria-current],.languages a{display:grid;place-items:center;min-height:42px;min-width:38px}
+.languages [aria-hidden]{color:#657998;font-weight:400}
+.languages [aria-current]{color:#a4b4cf;font-weight:500}
+.languages a{color:#69e6fd;font-weight:700}
+.languages a:hover,.languages a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .brand{font-size:21px;font-weight:650;letter-spacing:-.6px;white-space:nowrap}
 .brand img{margin-right:12px}
 .brand span{margin-left:.26em;font-weight:400;color:#cad9eb}
@@ -67,7 +76,7 @@ footer .shell{padding:30px 0;color:#d4e0f3;font-size:15px}
 .paper-ref{display:inline-flex;gap:9px;align-items:baseline;color:var(--teal)}
 .paper-ref:hover cite,.doi:hover{text-decoration:underline;text-underline-offset:4px}
 .papers h2{margin-bottom:26px}
-.papers article{grid-template-columns:24% minmax(0,1fr);gap:3%;scroll-margin-top:12px;padding:20px 0}
+.papers article{grid-template-columns:24% minmax(0,1fr);gap:3%;scroll-margin-top:calc(var(--bar) + 12px);padding:20px 0}
 .papers article:target{border-top-color:var(--teal)}
 .papers h3{font-size:clamp(18px,1.43vw,21px);line-height:1.32;font-weight:600;margin-bottom:5px;text-wrap:pretty;overflow-wrap:anywhere}
 .papers p{font-size:16px;line-height:1.45}
@@ -93,7 +102,9 @@ strong{color:var(--ink);font-weight:650}
 @media(max-width:910px){
   :root{--bar:100px}
   .shell,.content{width:88%}
-  .bar{flex-direction:column;justify-content:center;width:95%}
+  .bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:50px 1fr;column-gap:6px;width:92%}
+  .bar nav{grid-area:2 / 1 / 3 / -1;margin:auto}
+  .languages{grid-area:1 / 2}
   .brand{height:50px}
   nav{width:min(96%,640px);height:46px;gap:0;justify-content:space-between}
   nav a[aria-current]:after{bottom:4px}
@@ -279,6 +290,9 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:610px){
   :root{--bar:126px}
+  .bar{grid-template-rows:44px 1fr;width:95%}
+  .languages{font-size:14px}
+  .languages [aria-current],.languages a{min-width:35px}
   .brand{height:44px;font-size:17px}
   .brand img{width:33px}
   nav{height:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:clamp(13px,3.6vw,15px);width:100%}
@@ -288,4 +302,44 @@ body:has(dialog[open]){overflow:hidden}
   .intro-links{gap:0 18px}
   .meetings li{grid-template-columns:80px 1fr;font-size:15px}
   .gallery figcaption{font-size:14px}
+}
+
+/* Keep both language choices visible beside the main navigation. */
+@media(min-width:911px) and (max-width:1190px){
+  .bar{width:94%;column-gap:18px}
+  .bar nav{font-size:15px;gap:clamp(12px,1.55vw,18px)}
+  .brand{font-size:18px}
+  .brand img{width:36px;margin-right:6px}
+}
+@media(max-width:355px){
+  .brand{font-size:15px}
+  .brand img{width:29px;margin-right:5px}
+  .bar nav{font-size:12px}
+}
+html:lang(zh-CN){
+  --heading:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;
+}
+:lang(zh-CN) body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:lang(zh-CN) :is(h1,h2,h3,.brand,.fields,.format,.status){letter-spacing:normal}
+:lang(zh-CN) h1{font-weight:600;letter-spacing:.06em;line-height:1.17;font-size:clamp(50px,5.3vw,86px)}
+:lang(zh-CN) h2{font-size:clamp(30px,2.7vw,42px);font-weight:600;line-height:1.2}
+:lang(zh-CN) .theme{font-style:normal;font-weight:500;letter-spacing:.045em;line-height:1.45;margin:10px 0 6px}
+:lang(zh-CN) .intro p{line-height:1.85}
+:lang(zh-CN) .intro .question{line-height:1.6;font-style:normal;font-size:clamp(19px,1.6vw,24px)}
+:lang(zh-CN) .question em{font-style:normal}
+:lang(zh-CN) .meetings li{grid-template-columns:128px 1fr}
+:lang(zh-CN) .meetings h3,:lang(zh-CN) .study h3{line-height:1.5}
+:lang(zh-CN) cite,:lang(zh-CN) .symbol{font-family:Georgia,"Times New Roman",serif}
+:lang(zh-CN) #patent-cage cite{font:500 17px/1.45 "PingFang SC","Microsoft YaHei",sans-serif}
+:lang(zh-CN) .timeline p,:lang(zh-CN) .study p,:lang(zh-CN) .software p{line-height:1.8}
+@media(max-width:620px){
+  :lang(zh-CN) .fields{display:flex;gap:6px;font-size:clamp(12px,3.45vw,15px)}
+  :lang(zh-CN) .fields span[aria-hidden]{display:inline;margin:0}
+  :lang(zh-CN) .theme{font-size:clamp(19px,5.6vw,26px);letter-spacing:normal}
+  :lang(zh-CN) .aim{font-size:14px;text-wrap:wrap}
+  :lang(zh-CN) .aim span{display:inline-block}
+  :lang(zh-CN) .meetings li{display:block}
+  :lang(zh-CN) .meetings time{display:block;margin:8px 0 2px}
+  :lang(zh-CN) .intro-links{gap:0 14px}
+  :lang(zh-CN) .link{gap:7px;font-size:15px}
 }
