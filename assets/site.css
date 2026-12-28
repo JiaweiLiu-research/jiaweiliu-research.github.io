@@ -344,32 +344,22 @@ html:lang(zh-CN){
   :lang(zh-CN) .link{gap:7px;font-size:15px}
 }
 
-/* Optional analytics. A non-modal prompt keeps the page usable without an answer. */
-footer .shell{flex-wrap:wrap;gap:12px 24px}
-#analytics-settings{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
-#analytics-settings:hover{color:#69e6fd}
-#analytics-options{
-  position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom)) 0;z-index:4;
-  width:min(94%,760px);max-height:70vh;overflow:auto;margin:auto;padding:16px 20px;
-  border:1px solid #bfd4df;border-radius:12px;box-shadow:0 5px 32px #00183d30;
-  background:white;color:var(--ink);font-size:14px;line-height:1.5;
-}
-#analytics-options h2{font-family:inherit;font-size:16px;font-weight:650;letter-spacing:0;line-height:1.4;margin:0 0 4px}
-#analytics-options p{color:var(--text)}
-#analytics-options summary,#analytics-options a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#analytics-options summary{width:fit-content;margin:5px 0}
-#analytics-options details p{margin:7px 0}
-#analytics-options [data-current]{font-size:13px;margin-left:10px;color:var(--teal)}
-.consent-layout{display:grid;align-items:center;grid-template-columns:1fr auto;gap:10px 22px}
-.consent-actions{display:flex;gap:10px}
-.consent-actions button{flex:1;min-width:90px;min-height:42px;color:var(--teal);font-weight:600;border:1px solid #5896a5;border-radius:6px}
-.consent-actions button:hover,.consent-actions button:focus-visible{background:#e5f8fc}
-#analytics-options:has(details[open]) .consent-layout{display:block}
-#analytics-options:has(details[open]) .consent-actions{max-width:280px;margin:14px 0 0 auto}
-body:has(#analytics-options:not([hidden])) footer{padding-bottom:165px}
-@media(max-width:690px){
-  #analytics-options{padding:13px 16px;bottom:max(8px,env(safe-area-inset-bottom))}
-  .consent-layout{grid-template-columns:1fr;gap:6px}
-  body:has(#analytics-options:not([hidden])) footer{padding-bottom:245px}
-  footer .shell{font-size:14px;gap:8px 16px}
+/* Privacy information is accessible in the footer without covering the page. */
+footer .shell{display:grid;grid-template-columns:auto 1fr auto;gap:14px 20px}
+footer .privacy{justify-self:center}
+footer .privacy summary{cursor:pointer;width:fit-content;margin:auto;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+footer .privacy summary:hover,footer .privacy summary:focus-visible{color:#69e6fd}
+footer .privacy[open]{grid-row:2;grid-column:1/-1;width:min(100%,740px);border-top:1px solid #ffffff38;padding-top:12px}
+footer .privacy[open] summary{margin:0;color:#69e6fd}
+footer .privacy p{font-size:15px;line-height:1.65;margin:6px 0 12px}
+footer .privacy a{color:#69e6fd;text-decoration:underline;text-underline-offset:3px}
+footer .privacy button{border:1px solid #90b3cd;padding:9px 14px;border-radius:6px;margin:6px 0;color:#fff}
+footer .privacy button:hover{background:#14345c}
+footer .privacy button:disabled{cursor:default;color:#b7cbe4}
+footer .shell>a{grid-column:3;grid-row:1;text-align:right}
+@media(max-width:610px){
+ footer .shell{grid-template-columns:1fr auto;gap:5px 14px;font-size:14px}
+ footer .shell>a{grid-column:2}
+ footer .privacy{grid-row:2;grid-column:1/-1;justify-self:start}
+ footer .privacy summary{margin:0}
 }
