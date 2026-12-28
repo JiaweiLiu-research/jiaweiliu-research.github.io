@@ -10,8 +10,9 @@
   <link rel="alternate" hreflang="zh-CN" href="https://jiaweiliu-research.github.io/zh.html">
   <link rel="alternate" hreflang="x-default" href="https://jiaweiliu-research.github.io/">
   <link rel="icon" href="assets/spectrum.svg">
-  <link rel="stylesheet" href="assets/site.css?v=8">
+  <link rel="stylesheet" href="assets/site.css?v=9">
   <script defer src="assets/site.js?v=8"></script>
+  <script defer src="assets/analytics.js?v=9"></script>
 </head>
 <body id="home">
   <a class="skip" href="#about">Skip to content</a>
@@ -290,6 +291,24 @@
     <div class="viewer-head"><h2 id="figure-title"></h2><form method="dialog"><button aria-label="Close figures" autofocus>×</button></form></div>
     <div class="gallery"></div>
   </dialog>
-  <footer><div class="shell"><span>© Jiawei Liu</span><a href="#home">Back to top ↑</a></div></footer>
+  <footer><div class="shell"><span>© Jiawei Liu</span><button hidden id="analytics-settings" type="button" aria-controls="analytics-options" aria-expanded="false">Privacy settings</button><a href="#home">Back to top ↑</a></div></footer>
+  <aside id="analytics-options" aria-labelledby="analytics-heading" tabindex="-1" hidden>
+    <div class="consent-layout">
+      <div>
+        <h2 id="analytics-heading">Optional analytics<span data-current hidden></span></h2>
+        <p>May I use Google Analytics cookies to count visits and see which research and links people explore? You can use the entire site either way.</p>
+        <details>
+          <summary>Privacy details</summary>
+          <p>If you allow analytics, Google receives a browser identifier, page visits, referring sites, device information and interactions such as viewing a figure or opening a DOI. I use these reports to improve this site. Advertising features are disabled.</p>
+          <p>Your choice is stored in this browser and shared between the English and Chinese pages. Change it at any time in Privacy settings in the footer. Declining stops future measurement on this browser.</p>
+          <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noreferrer noopener">How Google uses data ↗</a>
+        </details>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-choice="decline">Decline</button>
+        <button type="button" data-choice="allow">Allow</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

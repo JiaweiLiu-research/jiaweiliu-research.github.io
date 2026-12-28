@@ -10,8 +10,9 @@
   <link rel="alternate" hreflang="zh-CN" href="https://jiaweiliu-research.github.io/zh.html">
   <link rel="alternate" hreflang="x-default" href="https://jiaweiliu-research.github.io/">
   <link rel="icon" href="assets/spectrum.svg">
-  <link rel="stylesheet" href="assets/site.css?v=8">
+  <link rel="stylesheet" href="assets/site.css?v=9">
   <script defer src="assets/site.js?v=8"></script>
+  <script defer src="assets/analytics.js?v=9"></script>
 </head>
 <body id="home">
   <a class="skip" href="#about">跳至正文</a>
@@ -290,6 +291,24 @@
     <div class="viewer-head"><h2 id="figure-title"></h2><form method="dialog"><button aria-label="关闭大图" autofocus>×</button></form></div>
     <div class="gallery"></div>
   </dialog>
-  <footer><div class="shell"><span>© 刘佳炜 Jiawei Liu</span><a href="#home">返回顶部 ↑</a></div></footer>
+  <footer><div class="shell"><span>© 刘佳炜 Jiawei Liu</span><button hidden id="analytics-settings" type="button" aria-controls="analytics-options" aria-expanded="false">隐私设置</button><a href="#home">返回顶部 ↑</a></div></footer>
+  <aside id="analytics-options" aria-labelledby="analytics-heading" tabindex="-1" hidden>
+    <div class="consent-layout">
+      <div>
+        <h2 id="analytics-heading">访问统计<span data-current hidden></span></h2>
+        <p>是否允许我使用 Google Analytics 的 Cookie 统计访问量，了解读者关注的研究和链接？拒绝不影响浏览。</p>
+        <details>
+          <summary>隐私说明</summary>
+          <p>若你同意，Google 会收到浏览器标识符、访问的页面、来源网站、设备信息以及查看科研图片、点击论文链接等互动记录。我用汇总报告改进本站，已关闭广告功能。</p>
+          <p>中英文页面共用你的选择，并将其保存在当前浏览器中。你可以随时通过页脚的“隐私设置”更改选择，拒绝后将停止统计该浏览器之后的访问。</p>
+          <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" target="_blank" rel="noreferrer noopener">了解 Google 如何使用数据 ↗</a>
+        </details>
+      </div>
+      <div class="consent-actions">
+        <button type="button" data-choice="decline">拒绝</button>
+        <button type="button" data-choice="allow">允许</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
